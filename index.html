@@ -32,6 +32,10 @@ body {
   word-break: keep-all;
 }
 
+button, input, select {
+  font: inherit;
+}
+
 header {
   display: flex;
   justify-content: space-between;
@@ -46,7 +50,9 @@ header {
 
 nav {
   display: flex;
-  gap: 32px;
+  gap: 30px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
 }
 
 nav a {
@@ -78,6 +84,7 @@ nav a {
   max-width: 1400px;
   margin: 40px auto 0;
   overflow: hidden;
+  touch-action: pan-y;
 }
 
 .slides {
@@ -86,7 +93,8 @@ nav a {
 }
 
 .slide {
-  min-width: 100%;
+  flex: 0 0 100%;
+  min-width: 0;
 }
 
 .slide img {
@@ -101,7 +109,7 @@ nav a {
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
-  border: 1px solid #AFB0A7;
+  border: 1px solid var(--main);
   background: rgba(252,248,242,0.85);
   color: var(--text);
   width: 44px;
@@ -133,7 +141,6 @@ nav a {
   border-radius: 50%;
   border: 1px solid #b5b5ad;
   cursor: pointer;
-  transition: 0.3s;
 }
 
 .swatch.active {
@@ -153,9 +160,11 @@ nav a {
   color: var(--background);
   padding: 19px 42px;
   border-radius: 50px;
+  border: none;
   text-decoration: none;
   margin-top: 35px;
   font-size: 15px;
+  cursor: pointer;
   transition: 0.3s;
 }
 
@@ -282,6 +291,293 @@ section {
   line-height: 1.8;
 }
 
+/* 예약 영역 */
+
+.reservation {
+  background: var(--background);
+  text-align: center;
+}
+
+.reservation h2 {
+  font-size: clamp(28px, 4vw, 42px);
+  font-weight: 400;
+  margin-bottom: 18px;
+}
+
+.reservation > p {
+  line-height: 1.8;
+}
+
+.booking-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 50px;
+  max-width: 1100px;
+  margin: 50px auto 0;
+  align-items: start;
+}
+
+.booking-preview {
+  background: #F1EDE6;
+  border-radius: 24px;
+  padding: 30px;
+}
+
+.booking-preview img {
+  width: 100%;
+  height: 320px;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+
+.booking-preview h3 {
+  font-size: 23px;
+  font-weight: 400;
+  letter-spacing: 2px;
+  margin: 15px 0;
+}
+
+.booking-preview p {
+  font-size: 15px;
+  line-height: 2;
+}
+
+.booking-form {
+  text-align: left;
+  background: #FFFFFF;
+  padding: 35px;
+  border-radius: 24px;
+}
+
+.field {
+  margin-bottom: 25px;
+}
+
+.field > label,
+.field-title {
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: 12px;
+}
+
+.field input,
+.field select {
+  width: 100%;
+  padding: 15px;
+  border: 1px solid #D8D8D0;
+  border-radius: 10px;
+  background: #FCF8F2;
+  color: var(--text);
+  font-size: 15px;
+}
+
+.booking-colors {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.booking-color {
+  background: white;
+  border: 1px solid #D8D8D0;
+  border-radius: 12px;
+  padding: 15px 5px;
+  cursor: pointer;
+  color: var(--text);
+}
+
+.booking-color.selected {
+  outline: 2px solid var(--text);
+  outline-offset: -2px;
+}
+
+.color-circle {
+  display: block;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  margin: 0 auto 10px;
+}
+
+.booking-color small {
+  font-size: 11px;
+}
+
+.quantity {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border: 1px solid #D8D8D0;
+  border-radius: 12px;
+  padding: 10px;
+}
+
+.quantity button {
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: 50%;
+  background: var(--main);
+  color: var(--text);
+  font-size: 22px;
+  cursor: pointer;
+}
+
+.quantity span {
+  font-size: 18px;
+}
+
+.price-summary {
+  border-top: 1px solid #DDDDD5;
+  padding-top: 25px;
+  margin-top: 25px;
+}
+
+.price-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 16px;
+  font-size: 14px;
+}
+
+.total-price {
+  font-size: 27px;
+  font-weight: 500;
+}
+
+.full-button {
+  width: 100%;
+  margin-top: 15px;
+}
+
+/* 결제 영역 */
+
+.payment {
+  background: var(--sub);
+  text-align: center;
+}
+
+.payment h2 {
+  font-size: 38px;
+  font-weight: 400;
+  margin-bottom: 20px;
+}
+
+.payment-card {
+  max-width: 600px;
+  background: var(--background);
+  border-radius: 24px;
+  padding: 40px;
+  margin: 35px auto 0;
+  text-align: left;
+}
+
+.payment-card h3 {
+  font-size: 19px;
+  font-weight: 500;
+  margin-bottom: 20px;
+}
+
+.order-summary {
+  background: #EEEDE7;
+  border-radius: 15px;
+  padding: 25px;
+  margin-bottom: 30px;
+}
+
+.payment-option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: 1px solid #D8D8D0;
+  border-radius: 12px;
+  padding: 18px;
+  margin-bottom: 12px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+input[type="radio"],
+input[type="checkbox"] {
+  accent-color: #73766c;
+}
+
+.agreement {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin-top: 25px;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.notice {
+  font-size: 12px;
+  color: #73766c;
+  text-align: center;
+  line-height: 1.8;
+  margin-top: 20px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* 예약 완료 화면 */
+
+.complete {
+  background: var(--main);
+  text-align: center;
+}
+
+.complete-card {
+  background: var(--background);
+  max-width: 600px;
+  margin: auto;
+  padding: 45px 30px;
+  border-radius: 25px;
+}
+
+.check-icon {
+  width: 75px;
+  height: 75px;
+  line-height: 75px;
+  background: var(--main);
+  color: white;
+  font-size: 35px;
+  border-radius: 50%;
+  margin: 0 auto 25px;
+}
+
+.complete h2 {
+  font-size: 30px;
+  font-weight: 400;
+  margin-bottom: 20px;
+}
+
+.complete p {
+  line-height: 1.8;
+}
+
+.reservation-number {
+  background: var(--sub);
+  padding: 20px;
+  border-radius: 12px;
+  margin: 25px 0;
+  font-size: 22px;
+  letter-spacing: 2px;
+}
+
+.complete-details {
+  text-align: left;
+  padding: 20px;
+  background: #EEEDE7;
+  border-radius: 12px;
+}
+
 .location {
   text-align: center;
 }
@@ -314,8 +610,10 @@ footer p {
 }
 
 @media (max-width: 700px) {
+
   header {
     padding: 20px 5%;
+    gap: 15px;
   }
 
   .logo img {
@@ -324,8 +622,6 @@ footer p {
 
   nav {
     gap: 10px;
-    flex-wrap: wrap;
-    justify-content: flex-end;
   }
 
   nav a {
@@ -361,6 +657,25 @@ footer p {
   .steps {
     grid-template-columns: repeat(2, 1fr);
   }
+
+  .booking-layout {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+
+  .booking-preview img {
+    height: 220px;
+  }
+
+  .booking-form,
+  .payment-card {
+    padding: 25px 20px;
+  }
+
+  .total-price {
+    font-size: 23px;
+  }
+
 }
 </style>
 </head>
@@ -368,6 +683,7 @@ footer p {
 <body>
 
 <header>
+
   <a class="logo" href="#">
     <img src="logo.png" alt="ROUND Logo">
   </a>
@@ -376,15 +692,20 @@ footer p {
     <a href="#about">ABOUT</a>
     <a href="#product">PRODUCT</a>
     <a href="#service">SERVICE</a>
+    <a href="#reservation">RESERVATION</a>
     <a href="#location">LOCATION</a>
   </nav>
+
 </header>
 
 <main>
 
+<!-- 메인 화면 -->
+
 <div class="hero">
 
   <h1>ROUND</h1>
+
   <p>나만의 시간에서 시작되는 경험.</p>
 
   <div class="slider" id="slider">
@@ -392,7 +713,7 @@ footer p {
     <div class="slides" id="slides">
 
       <div class="slide">
-        <img src="chair.png" alt="세이지 컬러 의자">
+        <img src="chair.png" alt="세이지 의자">
       </div>
 
       <div class="slide">
@@ -438,11 +759,14 @@ footer p {
     SAGE
   </div>
 
-  <a href="#service" class="button">
+  <a href="#reservation" class="button"
+    onclick="selectColor(currentSlide)">
     나만의 여유 시작하기
   </a>
 
 </div>
+
+<!-- 브랜드 소개 -->
 
 <section class="about" id="about">
 
@@ -464,6 +788,8 @@ footer p {
   </p>
 
 </section>
+
+<!-- 제품 소개 -->
 
 <section class="product" id="product">
 
@@ -498,7 +824,13 @@ footer p {
 
   </div>
 
+  <a href="#reservation" class="button">
+    제품 대여하기
+  </a>
+
 </section>
+
+<!-- 대여 서비스 -->
 
 <section class="service" id="service">
 
@@ -516,7 +848,7 @@ footer p {
     <div class="step">
       <span>01</span>
       <h3>예약하기</h3>
-      <p>앱에서 원하는 시간과<br>제품을 선택합니다.</p>
+      <p>원하는 시간과 제품을<br>선택합니다.</p>
     </div>
 
     <div class="step">
@@ -541,6 +873,423 @@ footer p {
 
 </section>
 
+<!-- 예약 화면 -->
+
+<section class="reservation" id="reservation">
+
+  <div class="section-title">RESERVATION</div>
+
+  <h2>당신의 여유를 예약하세요.</h2>
+
+  <p>
+    원하는 색상과 시간을 선택하고<br>
+    나만의 경험을 시작해 보세요.
+  </p>
+
+  <div class="booking-layout">
+
+    <div class="booking-preview">
+
+      <img id="bookingImage"
+        src="chair.png"
+        alt="예약 선택 제품">
+
+      <h3>ROUND CHAIR</h3>
+
+      <p id="bookingColorName">SAGE</p>
+
+      <p>노들섬 ROUND 대여소</p>
+
+      <p>1개당 8,000원</p>
+
+    </div>
+
+    <form class="booking-form" id="bookingForm">
+
+      <div class="field">
+
+        <div class="field-title">01. 의자 색상</div>
+
+        <div class="booking-colors">
+
+          <button type="button"
+            class="booking-color selected"
+            onclick="selectColor(0)">
+
+            <span class="color-circle"
+              style="background:#AFB0A7"></span>
+
+            <small>SAGE</small>
+
+          </button>
+
+          <button type="button"
+            class="booking-color"
+            onclick="selectColor(1)">
+
+            <span class="color-circle"
+              style="background:#CFDEE1"></span>
+
+            <small>SKY BLUE</small>
+
+          </button>
+
+          <button type="button"
+            class="booking-color"
+            onclick="selectColor(2)">
+
+            <span class="color-circle"
+              style="background:#DED5CA"></span>
+
+            <small>BEIGE</small>
+
+          </button>
+
+        </div>
+
+      </div>
+
+      <div class="field">
+
+        <label for="rentalDate">02. 대여 날짜</label>
+
+        <input type="date" id="rentalDate" required>
+
+      </div>
+
+      <div class="field">
+
+        <label for="rentalTime">03. 대여 시작 시간</label>
+
+        <select id="rentalTime" required>
+
+          <option value="">시간을 선택하세요</option>
+          <option value="10:00">10:00</option>
+          <option value="11:00">11:00</option>
+          <option value="12:00">12:00</option>
+          <option value="13:00">13:00</option>
+          <option value="14:00">14:00</option>
+          <option value="15:00">15:00</option>
+          <option value="16:00">16:00</option>
+          <option value="17:00">17:00</option>
+          <option value="18:00">18:00</option>
+          <option value="19:00">19:00</option>
+
+        </select>
+
+      </div>
+
+      <div class="field">
+
+        <label for="rentalDuration">04. 이용 시간</label>
+
+        <select id="rentalDuration">
+
+          <option value="1">1시간</option>
+          <option value="2" selected>2시간</option>
+          <option value="3">3시간</option>
+
+        </select>
+
+      </div>
+
+      <div class="field">
+
+        <div class="field-title">05. 대여 수량</div>
+
+        <div class="quantity">
+
+          <button type="button"
+            aria-label="수량 감소"
+            onclick="changeQuantity(-1)">−</button>
+
+          <span id="quantity">1개</span>
+
+          <button type="button"
+            aria-label="수량 증가"
+            onclick="changeQuantity(1)">+</button>
+
+        </div>
+
+      </div>
+
+      <div class="price-summary">
+
+        <div class="price-row">
+
+          <span>예상 반납 시간</span>
+
+          <span id="returnTime">-</span>
+
+        </div>
+
+        <div class="price-row">
+
+          <span>의자 1개 대여료</span>
+
+          <span>8,000원</span>
+
+        </div>
+
+        <div class="price-row">
+
+          <span>총 결제 금액</span>
+
+          <strong class="total-price"
+            id="totalPrice">8,000원</strong>
+
+        </div>
+
+      </div>
+
+      <button type="submit"
+        class="button full-button">
+
+        예약 및 결제하기
+
+      </button>
+
+    </form>
+
+  </div>
+
+</section>
+
+<!-- 결제 화면 -->
+
+<section class="payment hidden" id="payment">
+
+  <div class="section-title">PAYMENT</div>
+
+  <h2>나만의 여유를 시작합니다.</h2>
+
+  <p>예약 정보를 확인하고 결제 수단을 선택해 주세요.</p>
+
+  <div class="payment-card">
+
+    <h3>예약 정보</h3>
+
+    <div class="order-summary">
+
+      <div class="price-row">
+        <span>대여 상품</span>
+        <strong>ROUND CHAIR</strong>
+      </div>
+
+      <div class="price-row">
+        <span>대여 장소</span>
+        <span>노들섬</span>
+      </div>
+
+      <div class="price-row">
+        <span>선택 색상</span>
+        <span id="orderColor"></span>
+      </div>
+
+      <div class="price-row">
+        <span>대여 날짜</span>
+        <span id="orderDate"></span>
+      </div>
+
+      <div class="price-row">
+        <span>이용 시간</span>
+        <span id="orderTime"></span>
+      </div>
+
+      <div class="price-row">
+        <span>대여 수량</span>
+        <span id="orderQuantity"></span>
+      </div>
+
+    </div>
+
+    <form id="paymentForm">
+
+      <h3>결제 수단</h3>
+
+      <label class="payment-option">
+
+        <input type="radio"
+          name="paymentMethod"
+          value="신용카드 / 체크카드"
+          checked>
+
+        신용카드 / 체크카드
+
+      </label>
+
+      <label class="payment-option">
+
+        <input type="radio"
+          name="paymentMethod"
+          value="카카오페이">
+
+        카카오페이
+
+      </label>
+
+      <label class="payment-option">
+
+        <input type="radio"
+          name="paymentMethod"
+          value="네이버페이">
+
+        네이버페이
+
+      </label>
+
+      <label class="payment-option">
+
+        <input type="radio"
+          name="paymentMethod"
+          value="토스페이">
+
+        토스페이
+
+      </label>
+
+      <label class="payment-option">
+
+        <input type="radio"
+          name="paymentMethod"
+          value="계좌이체">
+
+        계좌이체
+
+      </label>
+
+      <div class="price-summary">
+
+        <div class="price-row">
+
+          <span>최종 결제 금액</span>
+
+          <strong class="total-price"
+            id="paymentTotal">8,000원</strong>
+
+        </div>
+
+      </div>
+
+      <label class="agreement">
+
+        <input type="checkbox"
+          id="agreement"
+          required>
+
+        예약 내용을 확인하였으며
+        시연용 결제에 동의합니다.
+
+      </label>
+
+      <button type="submit"
+        class="button full-button"
+        id="payButton">
+
+        8,000원 결제하기
+
+      </button>
+
+      <button type="button"
+        class="button full-button"
+        style="background:#AFB0A7;color:#454741"
+        onclick="editReservation()">
+
+        예약 정보 수정하기
+
+      </button>
+
+      <p class="notice">
+        본 결제 화면은 ROUND 프로젝트 시연용입니다.<br>
+        실제 결제 금액은 청구되지 않습니다.
+      </p>
+
+    </form>
+
+  </div>
+
+</section>
+
+<!-- 예약 완료 화면 -->
+
+<section class="complete hidden" id="complete">
+
+  <div class="complete-card">
+
+    <div class="check-icon">✓</div>
+
+    <div class="section-title">COMPLETE</div>
+
+    <h2>예약 체험이 완료되었습니다.</h2>
+
+    <p>
+      나만의 속도로 머무는 시간.<br>
+      ROUND와 함께 새로운 여유를 경험해 보세요.
+    </p>
+
+    <p style="margin-top:25px;font-size:13px">
+      시연용 예약번호
+    </p>
+
+    <div class="reservation-number"
+      id="reservationNumber"></div>
+
+    <div class="complete-details">
+
+      <div class="price-row">
+        <span>대여 장소</span>
+        <span>노들섬 ROUND 대여소</span>
+      </div>
+
+      <div class="price-row">
+        <span>대여 날짜</span>
+        <span id="completeDate"></span>
+      </div>
+
+      <div class="price-row">
+        <span>이용 시간</span>
+        <span id="completeTime"></span>
+      </div>
+
+      <div class="price-row">
+        <span>색상</span>
+        <span id="completeColor"></span>
+      </div>
+
+      <div class="price-row">
+        <span>수량</span>
+        <span id="completeQuantity"></span>
+      </div>
+
+      <div class="price-row">
+        <span>결제 수단</span>
+        <span id="completeMethod"></span>
+      </div>
+
+      <div class="price-row">
+        <span>결제 체험 금액</span>
+        <strong id="completePrice"></strong>
+      </div>
+
+    </div>
+
+    <p class="notice">
+      시연용 예약번호이며 실제 예약은 접수되지 않습니다.
+    </p>
+
+    <button class="button full-button"
+      onclick="goHome()">
+
+      홈으로 돌아가기
+
+    </button>
+
+  </div>
+
+</section>
+
+<!-- 장소 소개 -->
+
 <section class="location" id="location">
 
   <div class="section-title">OUR SPACE</div>
@@ -551,6 +1300,15 @@ footer p {
     자연과 도시가 만나는 노들섬.<br>
     라운드가 제안하는 새로운 여유의 공간입니다.
   </p>
+
+  <a class="button"
+    href="https://map.naver.com/p/search/노들섬"
+    target="_blank"
+    rel="noopener noreferrer">
+
+    노들섬 위치 확인하기
+
+  </a>
 
 </section>
 
@@ -570,9 +1328,7 @@ footer p {
 
 <script>
 
-let currentSlide = 0;
-
-const totalSlides = 3;
+/* 기본 설정 */
 
 const colorNames = [
   "SAGE",
@@ -580,17 +1336,38 @@ const colorNames = [
   "BEIGE"
 ];
 
+const chairImages = [
+  "chair.png",
+  "chair-blue.png",
+  "chair-beige.png"
+];
+
+const unitPrice = 8000;
+
+let currentSlide = 0;
+let selectedColor = 0;
+let quantity = 1;
+let order = null;
+
+function money(value) {
+  return value.toLocaleString("ko-KR") + "원";
+}
+
+function setText(id, value) {
+  document.getElementById(id).textContent = value;
+}
+
+/* 메인 제품 슬라이드 */
+
 function showSlide(index) {
 
-  currentSlide =
-    (index + totalSlides) % totalSlides;
+  currentSlide = (index + 3) % 3;
 
   document.getElementById("slides")
     .style.transform =
     `translateX(-${currentSlide * 100}%)`;
 
-  document.getElementById("colorName")
-    .textContent = colorNames[currentSlide];
+  setText("colorName", colorNames[currentSlide]);
 
   document.querySelectorAll(".swatch")
     .forEach((button, i) => {
@@ -613,45 +1390,322 @@ function moveSlide(direction) {
   showSlide(currentSlide + direction);
 }
 
-let timer = setInterval(function() {
+let timer = setInterval(() => {
   moveSlide(1);
 }, 5000);
 
 const slider = document.getElementById("slider");
 
-slider.addEventListener("mouseenter", function() {
+slider.addEventListener("mouseenter", () => {
   clearInterval(timer);
 });
 
-slider.addEventListener("mouseleave", function() {
+slider.addEventListener("mouseleave", () => {
+
   clearInterval(timer);
-  timer = setInterval(function() {
+
+  timer = setInterval(() => {
     moveSlide(1);
   }, 5000);
+
 });
 
 let touchStart = 0;
 
-slider.addEventListener("touchstart", function(e) {
-  touchStart = e.changedTouches[0].screenX;
-}, {passive: true});
+slider.addEventListener("touchstart", e => {
 
-slider.addEventListener("touchend", function(e) {
+  touchStart = e.changedTouches[0].screenX;
+
+}, {passive:true});
+
+slider.addEventListener("touchend", e => {
 
   const difference =
     touchStart - e.changedTouches[0].screenX;
 
-  if (difference > 50) {
-    moveSlide(1);
+  if (difference > 50) moveSlide(1);
+
+  if (difference < -50) moveSlide(-1);
+
+}, {passive:true});
+
+/* 예약 색상 선택 */
+
+function selectColor(index) {
+
+  selectedColor = index;
+
+  document.getElementById("bookingImage").src =
+    chairImages[index];
+
+  setText("bookingColorName", colorNames[index]);
+
+  document.querySelectorAll(".booking-color")
+    .forEach((button, i) => {
+
+      button.classList.toggle(
+        "selected",
+        i === index
+      );
+
+      button.setAttribute(
+        "aria-pressed",
+        i === index
+      );
+
+    });
+
+  invalidateOrder();
+
+}
+
+/* 수량 및 금액 계산 */
+
+function changeQuantity(amount) {
+
+  quantity = Math.max(
+    1,
+    Math.min(10, quantity + amount)
+  );
+
+  setText("quantity", quantity + "개");
+
+  setText("totalPrice", money(quantity * unitPrice));
+
+  invalidateOrder();
+
+}
+
+/* 오늘 이전 날짜 선택 방지 */
+
+const today = new Date();
+
+const localToday =
+  today.getFullYear() + "-" +
+  String(today.getMonth() + 1).padStart(2, "0") + "-" +
+  String(today.getDate()).padStart(2, "0");
+
+document.getElementById("rentalDate").min =
+  localToday;
+
+/* 반납 시간 자동 계산 */
+
+function calculateReturnTime() {
+
+  const time =
+    document.getElementById("rentalTime").value;
+
+  const duration = Number(
+    document.getElementById("rentalDuration").value
+  );
+
+  if (!time) {
+
+    setText("returnTime", "-");
+
+    return "";
+
   }
 
-  if (difference < -50) {
-    moveSlide(-1);
-  }
+  const hour =
+    Number(time.split(":")[0]) + duration;
 
-}, {passive: true});
+  const returnTime =
+    String(hour).padStart(2, "0") + ":00";
+
+  setText("returnTime", returnTime);
+
+  return returnTime;
+
+}
+
+document.getElementById("rentalTime")
+  .addEventListener("change", calculateReturnTime);
+
+document.getElementById("rentalDuration")
+  .addEventListener("change", calculateReturnTime);
+
+document.getElementById("bookingForm")
+  .addEventListener("change", invalidateOrder);
+
+/* 예약 변경 시 이전 결제 정보 초기화 */
+
+function invalidateOrder() {
+
+  order = null;
+
+  document.getElementById("payment")
+    .classList.add("hidden");
+
+  document.getElementById("complete")
+    .classList.add("hidden");
+
+  document.getElementById("agreement").checked =
+    false;
+
+}
+
+/* 예약 정보 확인 및 결제 화면 이동 */
+
+document.getElementById("bookingForm")
+  .addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    const date =
+      document.getElementById("rentalDate").value;
+
+    const time =
+      document.getElementById("rentalTime").value;
+
+    const returnTime = calculateReturnTime();
+
+    const startDateTime =
+      new Date(date + "T" + time + ":00");
+
+    if (startDateTime <= new Date()) {
+
+      alert("현재 시간 이후의 대여 시간을 선택해 주세요.");
+
+      return;
+
+    }
+
+    order = {
+
+      color: colorNames[selectedColor],
+      date: date,
+      time: time + " ~ " + returnTime,
+      quantity: quantity,
+      total: quantity * unitPrice
+
+    };
+
+    setText("orderColor", order.color);
+
+    setText("orderDate", order.date);
+
+    setText("orderTime", order.time);
+
+    setText("orderQuantity", order.quantity + "개");
+
+    setText("paymentTotal", money(order.total));
+
+    setText("payButton", money(order.total) + " 결제하기");
+
+    document.getElementById("agreement").checked =
+      false;
+
+    document.getElementById("complete")
+      .classList.add("hidden");
+
+    document.getElementById("payment")
+      .classList.remove("hidden");
+
+    document.getElementById("payment")
+      .scrollIntoView({behavior:"smooth"});
+
+  });
+
+/* 예약 정보 수정 */
+
+function editReservation() {
+
+  invalidateOrder();
+
+  document.getElementById("reservation")
+    .scrollIntoView({behavior:"smooth"});
+
+}
+
+/* 시연용 결제 완료 */
+
+document.getElementById("paymentForm")
+  .addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    if (!order) {
+
+      alert("예약 정보를 먼저 입력해 주세요.");
+
+      return;
+
+    }
+
+    if (!document.getElementById("agreement").checked) {
+
+      alert("결제 동의란을 확인해 주세요.");
+
+      return;
+
+    }
+
+    const method = document.querySelector(
+      'input[name="paymentMethod"]:checked'
+    ).value;
+
+    const number =
+      "RD-" +
+      Date.now().toString().slice(-8);
+
+    setText("reservationNumber", number);
+
+    setText("completeDate", order.date);
+
+    setText("completeTime", order.time);
+
+    setText("completeColor", order.color);
+
+    setText("completeQuantity", order.quantity + "개");
+
+    setText("completeMethod", method);
+
+    setText("completePrice", money(order.total));
+
+    document.getElementById("payment")
+      .classList.add("hidden");
+
+    document.getElementById("complete")
+      .classList.remove("hidden");
+
+    document.getElementById("complete")
+      .scrollIntoView({behavior:"smooth"});
+
+  });
+
+/* 홈으로 돌아가기 */
+
+function goHome() {
+
+  document.getElementById("bookingForm").reset();
+
+  document.getElementById("paymentForm").reset();
+
+  quantity = 1;
+
+  setText("quantity", "1개");
+
+  setText("totalPrice", money(unitPrice));
+
+  setText("returnTime", "-");
+
+  selectColor(0);
+
+  showSlide(0);
+
+  invalidateOrder();
+
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
+
+}
 
 showSlide(0);
+
+selectColor(0);
 
 </script>
 
