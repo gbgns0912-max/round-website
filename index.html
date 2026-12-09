@@ -698,6 +698,8 @@ footer p {
   }
 
 }
+.app-intro{text-align:center;padding:80px 6% 55px}.app-intro h1{font-size:clamp(28px,4vw,48px);font-weight:400;line-height:1.5;margin:20px 0}.app-intro p{line-height:2}.app-mockup{display:block;width:100%;max-width:1200px;margin:45px auto 0;border-radius:20px}.app-features{text-align:center;background:var(--sub);padding:65px 8%}.app-features .features{grid-template-columns:repeat(4,1fr);margin-top:30px}.app-features .feature{background:var(--background)}.app-features h2{font-weight:400;font-size:30px}.app-bottom{text-align:center;padding:65px 6%}.app-bottom p{line-height:2}@media(max-width:700px){.app-features .features{grid-template-columns:repeat(2,1fr)}.app-intro{padding:45px 5%}.app-mockup{border-radius:8px}}
+
 </style>
 </head>
 
@@ -705,7 +707,7 @@ footer p {
 
 <header>
 
-  <a class="logo" href="#">
+  <a class="logo" href="#home">
     <img src="logo.png" alt="ROUND Logo">
   </a>
 
@@ -713,13 +715,14 @@ footer p {
     <a href="#about">ABOUT</a>
     <a href="#product">PRODUCT</a>
     <a href="#service">SERVICE</a>
+    <a href="#app-service">APP SERVICE</a>
     <a href="#reservation">RESERVATION</a>
     <a href="#location">LOCATION</a>
   </nav>
 
 </header>
 
-<main>
+<main id="home-page">
 
 <!-- 메인 화면 -->
 
@@ -894,6 +897,8 @@ footer p {
     </div>
 
   </div>
+
+  <a href="#app-service" class="button">ROUND 앱 서비스 알아보기</a>
 
 </section>
 
@@ -1354,6 +1359,7 @@ footer p {
 </section>
 
 </main>
+<main id="app-page" class="hidden"><section class="app-intro"><div class="section-title">ROUND APP SERVICE</div><h1>여유를 만나는 가장 간편한 방법.</h1><p>예약부터 수령까지, ROUND 앱과 함께<br>나만의 속도로 머무는 시간을 시작하세요.</p><img class="app-mockup" src="app-preview.png" alt="ROUND 앱 시작 화면, 홈 화면, 사전 예약, QR 예약 완료 화면"></section><section class="app-features"><div class="section-title">APP FEATURES</div><h2>손안에서 시작하는 휴식.</h2><div class="features"><div class="feature"><h3>01. 사전 예약</h3><p>원하는 날짜와 이용 시간을 미리 선택하고 네스트 체어를 예약합니다.</p></div><div class="feature"><h3>02. 현장 대여</h3><p>노들섬 대여소 키오스크와 연계하여 간편하게 대여합니다.</p></div><div class="feature"><h3>03. QR 코드 수령</h3><p>예약 완료 화면의 QR 코드로 현장에서 제품을 수령합니다.</p></div><div class="feature"><h3>04. 이용 안내</h3><p>대여 방법, 이용 수칙, 대여 위치와 문의 정보를 확인합니다.</p></div></div></section><section class="app-bottom"><div class="section-title">START YOUR ROUND</div><p>나만의 시간에서 시작되는 경험.</p><a class="button" href="#reservation">네스트 체어 예약하기</a> <a class="button" href="#home">홈으로 돌아가기</a><p class="notice">ROUND 앱 서비스는 프로젝트 시연용 콘셉트입니다.</p></section></main>
 
 <footer>
 
@@ -1960,10 +1966,26 @@ selectColor(0);
 
 updateAvailableTimes();
 
+
+/* APP SERVICE 화면 전환 */
+function routeAppPage() {
+  const isApp = location.hash === '#app-service';
+  document.getElementById('home-page').classList.toggle('hidden', isApp);
+  document.getElementById('app-page').classList.toggle('hidden', !isApp);
+  if (isApp || location.hash === '#home') window.scrollTo(0, 0);
+  else if (location.hash) {
+    const target = document.getElementById(location.hash.slice(1));
+    if (target) requestAnimationFrame(() => target.scrollIntoView({behavior:'smooth'}));
+  }
+}
+window.addEventListener('hashchange', routeAppPage);
+routeAppPage();
 </script>
 
 </body>
 </html>
+
+
 
 
 
